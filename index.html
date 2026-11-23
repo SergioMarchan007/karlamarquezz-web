@@ -1863,6 +1863,23 @@ document.addEventListener("click", function (e) {
   t.scrollIntoView({ behavior: quieto ? "auto" : "smooth", block: "start" });
 });
 </script>
+<style data-km-compartir="">
+/* Compartir (23-nov-2026; ver compartir_web.py). Sobre la foto de la ficha: blanco, redondo, arriba a la derecha */
+[data-km-compartir-foto] { position: absolute; right: 12px; top: 12px; display: inline-flex; align-items: center; gap: 8px;
+  height: 44px; padding: 0 18px 0 14px; border-radius: 999px; background: rgba(255,255,255,.94);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 10px 28px -12px rgba(0,0,0,.45);
+  font-family: 'Karla', system-ui, sans-serif; font-size: 16px; font-weight: 700; color: var(--km-tinta);
+  transition: transform .2s cubic-bezier(.16,1,.3,1), background-color .2s ease; -webkit-tap-highlight-color: transparent }
+[data-km-compartir-foto]:active { transform: scale(.96) }
+@media (hover: hover) { [data-km-compartir-foto]:hover { background: #FFFFFF; transform: scale(1.03) } }
+[data-km-compartir-foto]:focus-visible, [data-cat-compartir]:focus-visible { outline: 2px solid var(--km-violeta); outline-offset: 3px }
+/* al lado del nombre de una categoría abierta: con la misma forma que «← Todas las categorías» */
+[data-cat-compartir] { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px 0 14px; border-radius: 999px;
+  background: #FFFFFF; box-shadow: inset 0 0 0 1px color-mix(in srgb,var(--km-tinta) 16%,transparent); font-size: 16px; font-weight: 700; color: var(--km-tinta);
+  transition: transform .2s cubic-bezier(.16,1,.3,1); -webkit-tap-highlight-color: transparent }
+[data-cat-compartir]:active { transform: scale(.96) }
+@media (prefers-reduced-motion: reduce) { [data-km-compartir-foto], [data-cat-compartir] { transition: none } }
+</style>
 <style data-km-marcas="">
 /* ===== Marcas de prueba C y E (Karla, 24-oct-2026; ver marcas_km.py) ===== */
 /* Sin data-marca la web se ve como hoy. Cada variable --km-* reemplaza un color que antes iba escrito a mano. */
@@ -2604,6 +2621,7 @@ h1,h2,h3,p,ol,figure,address{margin:0}
     <button type="button" data-cat-volver="" onClick="{{ volverCats }}"><span aria-hidden="true">←</span> Todas las categorías</button>
     <div data-cat-cabeza="">
       <div data-cat-titulo=""><p data-cat-ceja="" role="status"><span aria-hidden="true"></span>{{ catCuenta }}</p><h2 id="tienda-t">{{ catNombre }}</h2></div>
+      <sc-if value="{{ catCompartir }}" hint-placeholder-val="{{ true }}"><button type="button" data-cat-compartir="" onClick="{{ shareCat }}" aria-label="Compartir esta categoría"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12.5V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6.5"/></svg><span>{{ shareCatTxt }}</span></button></sc-if>
     </div>
     <div data-pbarra="" style="display:flex;flex-direction:column;gap:14px;position:sticky;top:68px;z-index:5;margin:0 -14px;padding:10px 14px;background:color-mix(in srgb,var(--km-dia) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)">
       <div role="tablist" aria-label="Categorías" style="display:flex;gap:8px;overflow-x:auto;scrollbar-width:none">
@@ -3251,6 +3269,7 @@ h1,h2,h3,p,ol,figure,address{margin:0}
                 <sc-if value="{{ v.dos }}" hint-placeholder-val="{{ true }}"><img src="{{ v.side }}" alt="{{ v.altS }}" width="800" height="1000" loading="lazy" decoding="async" draggable="false" style="flex:none;display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;scroll-snap-align:start"></sc-if>
               </div>
               <sc-if value="{{ v.dos }}" hint-placeholder-val="{{ true }}"><span style="position:absolute;left:12px;top:12px;display:flex;align-items:center;height:28px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.88);font-family:'DM Mono',ui-monospace,monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--km-tinta);pointer-events:none">{{ v.gpos }}</span></sc-if>
+              <button type="button" data-km-compartir-foto="" onClick="{{ share }}" aria-label="Compartir este mueble"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12.5V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6.5"/></svg><span>{{ shareFoto }}</span></button>
               <sc-if value="{{ v.showPrevImg }}" hint-placeholder-val="{{ false }}">
                 <button type="button" onClick="{{ gPrev }}" aria-label="Foto anterior" style="position:absolute;left:12px;top:50%;margin-top:-22px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;font-size:20px;line-height:1;color:var(--km-tinta);box-shadow:0 8px 24px -10px rgba(0,0,0,.4);transition:background-color .25s ease,transform .3s cubic-bezier(.16,1,.3,1)" style-hover="background-color:rgba(255,255,255,.95);transform:scale(1.06)">‹</button>
               </sc-if>
@@ -3788,7 +3807,7 @@ const kmAntesDe = (p) => { const x = p && p.precio != null ? kmAntesPar(KM_ANTES
 // el de antes de la versión con correderas (para su fila en la tabla de la ficha)
 const kmAntesTeleDe = (p) => { const x = p && p.tele != null ? kmAntesPar(KM_ANTES_TELE[p.code]) : null;
   return x && x[0] > p.tele ? { antes: usd(x[0]), antesBs: usd(x[1]) } : { antes: "", antesBs: "" }; };
-// Real prices: the team's form and the old catalog (generated by parches_precios.py, 2026-11-18)
+// Real prices: the team's form and the old catalog (generated by parches_precios.py, 2026-11-23)
 const PRECIOS_KM = {"T01":{"u":335,"b":420,"push":false,"inc":true},"T02":{"u":335,"b":420,"inc":true,"n":"Set de peinadora"},"T03":{"u":210,"b":265,"push":true,"inc":true},"T04":{"u":150,"b":190,"t":215,"bt":270,"push":false},"T05":{"u":200,"b":250,"inc":true,"n":"Peinadora Ariansky"},"T06":{"u":200,"b":250,"inc":true,"n":"Peinadora Ariansky con manillas de acero inoxidable","f":["Manillas de acero inoxidable"]},"T07":{"u":200,"b":250,"inc":true,"n":"Peinadora tipo Ariansky de 5 gavetas con apertura en las gavetas"},"T09":{"u":200,"b":250,"t":230,"bt":290,"n":"Peinadora Hello Kitty"},"T10":{"u":200,"b":250,"inc":true,"n":"Peinadora Ariansky con manillas de acero inoxidable","f":["Manillas de acero inoxidable"]},"T12":{"u":265,"b":335,"t":330,"bt":415,"n":"Peinadora grande espejo LED 1.25","med":"1.25 x 1.59"},"T13":{"med":"1.25 × 1.59","u":200,"b":250,"t":265,"bt":335,"push":false},"T14":{"u":210,"b":265,"inc":true,"push":true,"n":"Peinadora tipo Ariansky con Push Open","med":"0.90 x 1.60"},"T15":{"u":200,"b":250,"inc":true,"n":"Peinadora Ariansky con manillas de acero inoxidable","f":["Manillas de acero inoxidable"]},"T16":{"u":115,"b":145,"t":155,"bt":195,"n":"Peinadora de 3 luces sin enchufe","f":["3 luces LED sin enchufe"]},"T17":{"u":220,"b":275,"inc":true,"n":"Peinadora tipo Ariansky de 5 gavetas con nombre personalizado","f":["Nombre personalizado"]},"T18":{"u":165,"b":210,"t":230,"bt":290,"n":"Peinadora 9 gavetas 8 luces"},"T19":{"u":200,"b":250,"t":265,"bt":335,"n":"Peinadora 9 gavetas con espejo LED táctil","med":"1.26 x 1.59"},"T20":{"u":115,"b":145,"t":155,"bt":195,"n":"Peinadora de 3 luces sin enchufe","f":["3 luces LED sin enchufe"]},"T21":{"u":125,"b":160,"t":165,"bt":210,"n":"Peinadora de 5 luces con enchufe incluido","med":"0.90 x 1.60"},"T22":{"u":160,"b":200,"t":225,"bt":285,"n":"Peinadora con parales"},"T23":{"med":"1.25 × 1.59","u":200,"b":250,"t":265,"bt":335,"push":false},"T24":{"u":250,"b":315,"t":300,"bt":375,"n":"Peinadora 9 gavetas con espejo LED táctil, 1 sola repisa y enchufe"},"T25":{"u":265,"b":335,"t":310,"bt":390,"n":"Peinadora Aurora de 6 gavetas"},"T26":{"u":200,"b":250,"t":265,"bt":335,"push":false},"T27":{"med":"1.25 × 1.59","u":265,"b":335,"t":330,"bt":415,"push":false,"man":"cromada"},"T29":{"u":240,"b":300,"t":305,"bt":385,"n":"Peinadora 9 gavetas con espejo LED táctil personalizado y repisa","f":["Nombre personalizado en el espejo"]},"T30":{"u":200,"b":250,"t":265,"bt":335,"push":false},"T31":{"u":475,"b":595,"inc":true,"push":true,"n":"Set de peinadora con espejo LED táctil de 1.25 y torre con gavetas","f":["Repisa de 1,60 m"]},"C01":{"u":350,"b":440,"t":420,"bt":525,"n":"Vanity doble lujo","med":"1.70 x 1.50"},"C02":{"u":385,"b":485,"t":430,"bt":540,"n":"Vanity doble lujo","med":"1.70 x 1.50"},"C03":{"u":280,"b":350,"t":340,"bt":425,"n":"Vanity de lujo","med":"1.70 x 1.50"},"C04":{"u":280,"b":350,"t":340,"bt":425,"n":"Vanity de lujo","med":"1.70 x 1.50"},"C05":{"u":360,"b":450,"t":440,"bt":550,"n":"Vanity doble lujo con vidrio","f":["Vidrio"]},"C06":{"u":280,"b":350,"t":340,"bt":425,"push":false},"C07":{"u":280,"b":350,"t":340,"bt":425,"push":false},"C08":{"u":385,"b":485,"t":445,"bt":560,"n":"Vanity doble lujo","med":"1.70 x 1.50"},"C09":{"u":370,"b":465,"t":440,"bt":550,"n":"Vanity doble lujo con nombre personalizado","f":["Nombre personalizado"]},"C10":{"u":280,"b":350,"t":340,"bt":425,"push":false},"A01":{"u":280,"b":350,"t":310,"bt":390,"n":"Clóset de lujo","med":"1.80 x 1.70 x 0.45"},"A02":{"u":260,"b":325,"t":290,"bt":365,"n":"Clóset normal","med":"1.80 x 1.70 x 0.45"},"A03":{"u":380,"b":475,"inc":true,"n":"Clóset grande","med":"1.90 x 2 x 0.45"},"A04":{"u":380,"b":475,"inc":true,"n":"Clóset grande","med":"1.90 x 2 x 0.45"},"A05":{"u":380,"b":475,"push":false,"inc":true},"A06":{"u":180,"b":225,"t":205,"bt":260,"n":"Clóset bebé","med":"1.80 x 1.20 x 0.40"},"A07":{"u":170,"b":215,"sin":true,"n":"Clóset abierto con barra y repisas","med":"1.80 x 1.00 x 0.45"},"A08":{"med":"1.80 × 1.20 × 0.40","u":180,"b":225,"t":205,"bt":260,"push":false},"A09":{"u":380,"b":475,"inc":true,"n":"Clóset de lujo con espejo LED táctil","med":"1.80 x 1.70 x 0.45","f":["Espejo con luz LED táctil"]},"A11":{"u":380,"b":475,"push":false,"inc":true},"A13":{"u":180,"b":225,"t":205,"bt":260,"push":false},"A14":{"u":225,"b":285,"t":255,"bt":320,"n":"Clóset mini lujo","med":"1.80 x 1.25 x 0.45"},"M01":{"med":"1.20 × 0.80 × 0.35","u":90,"b":115,"t":130,"bt":165,"push":false},"M02":{"u":90,"b":115,"t":130,"bt":165,"n":"Gavetero de 5 gavetas","med":"1.20 x 0.80 x 0.35"},"E01":{"u":100,"b":125,"sin":true,"n":"Pie de reina"},"E02":{"u":135,"b":170,"sin":true,"n":"Zapatera giratoria 28 pares","cat":"Zapateras"},"T28":{"u":280,"b":350,"inc":true,"n":"Peinadora Aldita con espejo LED y banquito","f":["Banquito con gavetas"]},"T08":{"u":100,"b":125,"t":110,"bt":140,"n":"Mesa de uñas con esmaltero","cat":"Mesas de uñas","f":["Esmaltero"]},"T11":{"u":100,"b":125,"t":125,"bt":160,"n":"Mesa de uñas con esmaltero y posamanos","cat":"Mesas de uñas","f":["Esmaltero de 4 niveles","Posamanos"]},"A10":{"u":320,"b":400,"inc":true,"n":"Clóset con gavetas escondidas y espejo LED táctil","f":["Gaveta escondida"],"med":"1.80 x 1.20 x 0.45"},"D01":{"u":280,"b":350,"t":300,"bt":375,"n":"Escritorio con biblioteca"},"B01":{"u":140,"b":175,"sin":true,"n":"Cama capitoné doble copete con marco de espejos","fr":["Tapizado capitoné","Doble copete","Marco de espejos"],"om":["Otras medidas: Individual $130 · Queen $160 · King $200","En Bs: Individual $165 · Queen $200 · King $250"]},"B03":{"u":130,"b":165,"sin":true,"n":"Cama capitoné de un solo copete","fr":["Cabecera capitoné","Un solo copete"],"om":["Otras medidas: Individual $110 · Queen $160 · King $195","En Bs: Individual $140 · Queen $200 · King $245"]},"B07":{"u":130,"b":165,"sin":true,"n":"Cama capitoné doble copete","fr":["Tapizado capitoné","Doble copete"],"om":["Otras medidas: Individual $110 · Queen $160 · King $195","En Bs: Individual $140 · Queen $200 · King $245"]},"B12":{"u":140,"b":175,"sin":true,"n":"Cama capitoné doble copete con marco de espejos y piecera alta","fr":["Tapizado capitoné","Doble copete","Marco de espejos","Piecera alta"],"om":["Otras medidas: Individual $120 · Queen $180 · King $210","En Bs: Individual $150 · Queen $225 · King $265"]},"B04":{"u":110,"b":140,"sin":true,"n":"Cama de paneles verticales de un solo copete","fr":["Paneles verticales","Un solo copete"],"om":["Otras medidas: Individual $100 · Queen $140 · King $170","En Bs: Individual $125 · Queen $175 · King $215"]},"B09":{"u":130,"b":165,"sin":true,"n":"Cama de paneles verticales","fr":["Paneles verticales"],"om":["El precio es sin las mesas de noche de la foto"]},"B08":{"u":170,"b":215,"sin":true,"n":"Cama nube de paneles sobresalientes","fr":["Paneles sobresalientes","Base acolchada redondeada"],"om":["Otras medidas: Individual $150 · Queen $200 · King $230","En Bs: Individual $190 · Queen $250 · King $290"]},"B11":{"u":160,"b":200,"sin":true,"n":"Cama nube","fr":["Paneles verticales","Base acolchada"],"om":["Otras medidas: Individual $140 · Queen $190 · King $210","En Bs: Individual $175 · Queen $240 · King $265"]},"B02":{"u":130,"b":165,"sin":true,"n":"Cama fucsia geométrica","fr":["Paneles geométricos","Piecera alta"],"om":["Otras medidas: Individual $110 · Queen $160 · King $200","En Bs: Individual $140 · Queen $200 · King $250"]},"B05":{"u":130,"b":165,"sin":true,"n":"Cama negra con cabecera geométrica y marco de espejos","fr":["Cabecera geométrica","Marco de espejos"],"om":["Otras medidas: Individual $120 · Queen $160 · King $180","En Bs: Individual $150 · Queen $200 · King $225"]},"B10":{"u":160,"b":200,"sin":true,"n":"Cama negra con cabecera geométrica, marco de espejos y doble copete","fr":["Cabecera geométrica","Marco de espejos","Doble copete"],"om":["Otras medidas: Individual $140 · Queen $200 · King $230","En Bs: Individual $175 · Queen $250 · King $290"]},"B06":{"u":130,"b":165,"sin":true,"n":"Cama beige acolchada","om":["Otras medidas: Individual $110 · Queen $160 · King $200","En Bs: Individual $140 · Queen $200 · King $250"]},"A12":{"u":380,"b":475,"inc":true,"n":"Clóset de lujo con espejo LED táctil","med":"1.80 x 1.70 x 0.45","f":["Espejo con luz LED táctil"]},"D02":{"u":280,"b":350,"t":300,"bt":375,"n":"Escritorio con biblioteca"}};
 const OCULTOS = ["A05", "A08", "A13", "C06", "C07", "C10", "E01", "M01", "T01", "T03", "T04", "T13", "T23", "T27", "T30"]; // discarded as repeated
 PIEZAS.forEach((p) => { if (OCULTOS.includes(p.code)) p.oculto = true; });
@@ -3842,6 +3861,14 @@ const KM_VER_EST = {"ficha": {"on": {"bg": "var(--km-tinta)", "fg": "var(--km-di
 // ===== Catálogo simple: «Los más vendidos» y puertas por tipo de mueble (26-oct-2026, ver catalogo_simple.py) =====
 // Los más vendidos: pedidos reales del taller desde marzo de 2026. Karla los cambia en catalogo_simple.py (MAS_VENDIDOS).
 const MAS_VENDIDOS = ["T12", "C03", "A01", "T29"];
+// Saltar a una altura SIN animación (23-nov-2026). La página tiene html{scroll-behavior:smooth}, y con eso hasta
+// scrollTo({behavior:"auto"}) sale animado; aquí se apaga un instante el suave, se salta y se deja como estaba.
+function kmSaltarA(y) {
+  const h = document.documentElement, antes = h.style.scrollBehavior;
+  h.style.scrollBehavior = "auto"; window.scrollTo(0, y); h.style.scrollBehavior = antes;
+}
+// arriba del todo; con soloSiCerca = true no hace nada si la persona ya empezó a bajar por su cuenta (más de 200 px)
+function kmSaltarArriba(soloSiCerca) { if (!soloSiCerca || window.scrollY < 200) kmSaltarA(0); }
 // los que se muestran: un código escondido pasa al modelo que se muestra en su lugar, y ninguno se repite
 const MV = [];
 // una versión que se ve (p. ej. la T29, versión de la T19) sale ella misma, no su modelo principal (29-oct-2026)
@@ -3973,6 +4000,14 @@ function kmVivoOferta(tabla, code, v) {
   if (a) tabla[code] = [a, kmVivoNum(v.antes_bcv) || bcvDe(a)]; else delete tabla[code];
   return JSON.stringify(tabla[code] == null ? null : tabla[code]) !== antes;
 }
+// 23-nov-2026: un enlace con el código del modelo (#KM-P-0103, el que usan la App y las páginas para compartir /p/)
+// abre la pieza PRINCIPAL de ese modelo en la web (la T05); un código de la web (#T05) o un modelo nuevo, la suya
+function kmIndiceDeEnlace(code) {
+  const i = iOf(code); if (i >= 0) return i;
+  const cs = Object.keys(KM_VIVO_MAPA).filter((c) => KM_VIVO_MAPA[c].m === code);
+  const c = cs.find((x) => KM_VIVO_MAPA[x].n === 1) || cs[0];
+  return c ? iOf(c) : -1;
+}
 // los modelos NUEVOS (fase 2): un KM-P que la web no tiene, con foto, nombre, categoría conocida y algún precio,
 // entra a PIEZAS como una pieza más (su código es el mismo KM-P). Sin foto o con algo raro, no se agrega.
 function kmVivoAgregar(modelos) {
@@ -4042,6 +4077,21 @@ function kmVivoDatosGoogle() {
 // si los datos ya llegaron (lo normal), se aplican aquí mismo, antes del primer dibujo: no se nota ningún cambio
 if (window.kmVivo && window.kmVivo.datos) { kmVivoAplicar(window.kmVivo.datos); window.kmVivo.via = "antes del dibujo"; window.kmVivo.mostrar(); }
 
+// ===== Compartir (23-nov-2026; ver compartir_web.py): los enlaces /p/… que arma el servicio km-compartir =====
+const KM_COMPARTIR = "https://karlamarquezz.com/p/";
+// «Peinadora Ariansky» → «peinadora-ariansky» (igual que compartir_datos.py y el servicio)
+const kmSlug = (t) => String(t || "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+// ?v=N: la versión del catálogo publicado (sube cada vez que publican en Modelos). Si el mueble cambió, el enlace
+// nuevo es distinto y WhatsApp arma la vista previa nueva; sin datos de la base, va sin versión
+const kmVersionEnlace = () => { try { const d = window.kmVivo && window.kmVivo.datos; return d && d.version != null ? "?v=" + encodeURIComponent(String(d.version)) : ""; } catch (e) { return ""; } };
+// el enlace de un mueble: su nombre; si otro mueble visible se llama igual, el segundo lleva su código (como en datos.json)
+function kmEnlaceMueble(p) {
+  let s = kmSlug(p.name) || p.code.toLowerCase();
+  const otro = PIEZAS.find((q) => q !== p && !q.oculto && kmSlug(q.name) === s);
+  if (otro && !(KM_VIVO_MAPA[p.code] && KM_VIVO_MAPA[p.code].n === 1) && !p.kmNuevo) s += "-" + p.code.toLowerCase();
+  return KM_COMPARTIR + s + kmVersionEnlace();
+}
+const kmEnlaceCategoria = (k) => KM_COMPARTIR + kmSlug(kmCatNombre(k)) + kmVersionEnlace();
 class Component extends DCLogic {
   state = { appEv: null, appSheet: false, appDone: false, pal: null, vCustom: null, cart: loadCart(), cartOpen: false, nombre: (() => { try { return localStorage.getItem(CART_KEY + "-nombre") || ""; } catch (e) { return ""; } })(), nameErr: false, ciudad: (() => { try { return localStorage.getItem(CART_KEY + "-ciudad") || ""; } catch (e) { return ""; } })(), msgCustom: null, toast: "", toastCart: true, dl: "", fq: 1, fv: "Sencillas", fm: "Estándar", fe: false, fn: false, fnt: "", cat: "all", q: "", shown: PAGE, elegida: false, viewer: null, gi: 0, va: -1, color: null, gusto: 0, faq: -1, menu: false, slide: 0, heroMore: false, lights: true, openNow: null, share: "", mapReady: false, mobile: window.innerWidth < 860, tablet: window.innerWidth >= 600 && window.innerWidth < 860 };
   rootRef = React.createRef(); headerRef = React.createRef(); heroRef = React.createRef(); manRef = React.createRef(); gridRef = React.createRef();
@@ -4055,7 +4105,7 @@ class Component extends DCLogic {
       if (!kmVivoAplicar(d)) { window.kmVivo.mostrar(); return; }
       this.setState(kmVivoNuevos.length ? { kmVivo: Date.now(), cart: loadCart() } : { kmVivo: Date.now() }, () => {
         window.kmVivo.via = 'después del dibujo'; kmVivoDatosGoogle(); window.kmVivo.mostrar();
-        const h = (location.hash || '').match(/^#(KM-P-[0-9]{4})$/), i = h ? iOf(h[1]) : -1;
+        const h = (location.hash || '').match(/^#(KM-P-[0-9]{4})$/), i = h ? kmIndiceDeEnlace(h[1]) : -1;
         if (i >= 0 && this.state.viewer == null) this.openViewer(i); }); }); }
     this._prevState = Object.assign({}, this.state);
     this.cleanups = [];
@@ -4106,8 +4156,11 @@ class Component extends DCLogic {
     }, 5200);
     const m = (location.hash || "").match(/^#([A-Z]\d{2}|KM-P-\d{4})$/);   // también #KM-P-0148 (catalogo_vivo.py)
     // fotos reales (26-oct-2026): un enlace a un modelo escondido abre el que se muestra en su lugar
-    const mi = m ? iOf(m[1]) : -1, mv = mi >= 0 && PIEZAS[mi].oculto ? aVisible(m[1]) : mi;
+    const mi = m ? kmIndiceDeEnlace(m[1]) : -1, mv = mi >= 0 && PIEZAS[mi].oculto ? aVisible(PIEZAS[mi].code) : mi;
     if (mv >= 0) setTimeout(() => this.openViewer(mv), 400);
+    // #peinadoras, #closets…: abre esa categoría (23-nov-2026; los enlaces /p/peinadoras llegan así)
+    const hc = mv < 0 ? (location.hash || "").slice(1).toLowerCase() : "", dc = hc && PUERTAS_KM.find((d) => kmSlug(d[1]) === hc && kmConModelos(d));
+    if (dc) setTimeout(() => { if (!this._unm) this.abrirCategoria(dc[0], true); }, 0);
   }
 
   componentWillUnmount() {
@@ -4543,11 +4596,18 @@ class Component extends DCLogic {
     const vistas = (this.state.vistas || []).concat(k === "all" || (this.state.vistas || []).includes(k) ? [] : [k]);
     this.setState({ cat: k, q: "", shown: Math.max(PAGE, n), elegida: true, vistas }, () => {
       document.documentElement.setAttribute("data-cat-abierta", "");
-      window.scrollTo({ top: 0, behavior: "auto" });
+      // 23-nov-2026 (error de Sergio: «algunas categorías abren abajo»): la página tiene desplazamiento suave
+      // (html{scroll-behavior:smooth}), así que antes subía animada y, en el teléfono, el corrimiento de las pestañas
+      // (otro desplazamiento suave) la cortaba a medio camino. Ahora SALTA arriba de una vez, como al entrar a otra página
+      kmSaltarArriba();
       const nombre = document.getElementById("tienda-t");
       if (foco && nombre) { nombre.setAttribute("tabindex", "-1"); nombre.focus({ preventScroll: true }); }
-      const fila = document.querySelector("#tienda [role=tablist]"), t = fila && fila.querySelector("[aria-selected=true]");
-      if (t) fila.scrollTo({ left: Math.max(0, fila.scrollLeft + t.getBoundingClientRect().left - fila.getBoundingClientRect().left - (fila.clientWidth - t.offsetWidth) / 2), behavior: this.reduce ? "auto" : "smooth" });
+      // las pestañas se corren DESPUÉS del salto (en el cuadro siguiente), para que no se crucen los dos movimientos
+      requestAnimationFrame(() => {
+        kmSaltarArriba(true);  // por si algo (fotos, el teclado) lo movió en ese instante
+        const fila = document.querySelector("#tienda [role=tablist]"), t = fila && fila.querySelector("[aria-selected=true]");
+        if (t) fila.scrollTo({ left: Math.max(0, fila.scrollLeft + t.getBoundingClientRect().left - fila.getBoundingClientRect().left - (fila.clientWidth - t.offsetWidth) / 2), behavior: this.reduce ? "auto" : "smooth" });
+      });
     });
   }
   // «← Todas las categorías» (o el «atrás» del teléfono): se cierra la categoría y la página vuelve a las categorías
@@ -4556,7 +4616,7 @@ class Component extends DCLogic {
     document.documentElement.removeAttribute("data-cat-abierta");
     this.setState({ elegida: false, cat: "all" }, () => {
       const pu = document.getElementById("puertas");
-      if (pu) window.scrollTo({ top: Math.max(0, pu.getBoundingClientRect().top + window.scrollY - 68), behavior: "auto" });
+      if (pu) kmSaltarA(Math.max(0, pu.getBoundingClientRect().top + window.scrollY - 68));  // salto directo (23-nov-2026)
     });
   }
   selectCat(k) {
@@ -4690,14 +4750,19 @@ class Component extends DCLogic {
     this._sx = null;
     if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) this.setState((s) => ({ gi: 1 - s.gi }));
   };
-  share = () => {
-    const p = PIEZAS[this.state.viewer]; if (!p) return;
-    const url = location.href.split("#")[0] + "#" + p.code;
-    if (navigator.share) { navigator.share({ title: p.name + " · KM Vanity Home", url }).catch(() => {}); return; }
-    if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => {
+  // Compartir (23-nov-2026; ver compartir_web.py): el menú del teléfono o, si no hay, copiar el enlace
+  kmCompartir(titulo, url) {
+    if (navigator.share) { navigator.share({ title: titulo, url }).catch(() => {}); return; }
+    const avisar = () => {
       this.setState({ share: "¡Enlace copiado!" });
       clearTimeout(this._shT); this._shT = setTimeout(() => { if (!this._unm) this.setState({ share: "" }); }, 2200);
-    }).catch(() => {});
+    };
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(avisar).catch(() => {});
+  }
+  shareCat = () => { const k = this.state.cat; if (k && k !== "all") this.kmCompartir(kmCatNombre(k) + " · KM Vanity Home", kmEnlaceCategoria(k)); };
+  share = () => {
+    const p = PIEZAS[this.state.viewer]; if (!p) return;
+    this.kmCompartir(p.name + " · KM Vanity Home", kmEnlaceMueble(p));   // /p/… con su vista previa (23-nov-2026)
   };
 
   showToast(m, withCart) {
@@ -5172,7 +5237,10 @@ class Component extends DCLogic {
       downloadCatalog: this.downloadCatalog, dlIn: this.dlIn, dlOut: this.dlOut, dlSub: s.dl ? "No cierres la página" : s.dlReady ? "En Archivos o envíalo por WhatsApp" : "72 modelos · funciona sin internet", dlLabel: s.dl || (s.dlReady ? "Guardar en el iPhone" : "Descargar catálogo"),
       vPrev: () => this.stepViewer(-1), vNext: () => this.stepViewer(1), vDown: this.vDown, vUp: this.vUp,
       gPrev: () => this.goImg(0), gNext: () => this.goImg(1), onTrack: this.onTrack, trackRef: this.trackRef, vScrollRef: this.vScrollRef, sheetDown: this.sheetDown,
-      closeViewer: this.closeViewer, share: this.share, shareLabel: s.share || "Compartir este modelo ↗"
+      closeViewer: this.closeViewer, share: this.share, shareLabel: s.share || "Compartir este modelo ↗",
+      // Compartir (23-nov-2026; compartir_web.py): sobre la foto y al lado del nombre de la categoría abierta
+      shareFoto: s.share ? "¡Copiado!" : "Compartir", shareCat: this.shareCat, catCompartir: !!s.elegida && s.cat !== "all",
+      shareCatTxt: s.share && s.viewer == null ? "¡Copiado!" : "Compartir"
     };
   }
 }
